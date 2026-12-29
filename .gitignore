@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.test-site/
+test-results/
+playwright-report/
+coverage/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+tmp/
+.pnpm-store/

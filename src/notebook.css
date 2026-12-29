@@ -1,0 +1,161 @@
+.notebook-search,
+.comparison-summary,
+.comparison-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.notebook-search {
+  position: relative;
+  color: var(--sub);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.notebook-search input {
+  padding-left: 38px;
+  color: var(--ink);
+}
+.notebook-search svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.notebook .recipe-heading {
+  min-width: 0;
+}
+.notebook .recipe-heading p {
+  margin: 3px 0;
+  font-size: 13px;
+}
+.comparison-summary {
+  padding: 15px 17px;
+  background: #f3f5f6;
+  border-radius: 9px;
+}
+.comparison-summary.confirmed {
+  background: #f1fade;
+}
+.comparison-summary strong {
+  font-size: 16px;
+}
+.notebook .comparison-summary p {
+  margin: 3px 0 0;
+  color: #4e585f;
+  font-size: 13px;
+}
+.comparison-summary b {
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.comparison-tools {
+  flex-wrap: wrap;
+  margin: 20px 0 12px;
+}
+.comparison-tools .segment button {
+  padding: 0 12px;
+}
+.comparison-grid {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.comparison-grid .matrix {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.comparison-grid .matrix :is(th, td) {
+  padding: 9px;
+}
+.comparison-grid .matrix th:first-child {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 var(--line);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.comparison-grid .matrix thead th {
+  border-top: none;
+}
+.comparison-grid .matrix tbody th {
+  background: white;
+  font-weight: 490;
+}
+.comparison-grid .matrix tbody tr:hover > * {
+  background: #fafcf7;
+}
+.comparison-grid .matrix tbody th button {
+  font-size: 13px;
+}
+.comparison-grid .matrix tbody th small {
+  margin-top: 0;
+  font-size: 11px;
+}
+.comparison-grid .matrix tfoot td,
+.comparison-grid .matrix tfoot th {
+  height: 34px;
+  background: #f8f9fa;
+  font-size: 12px;
+  padding-block: 7px;
+}
+.comparison-grid .matrix tfoot tr:first-child > * {
+  vertical-align: top;
+  padding-block: 11px;
+}
+.comparison-grid .matrix tfoot td[rowspan] {
+  color: var(--sub);
+}
+.outcome-bar {
+  display: flex;
+  overflow: hidden;
+  height: 4px;
+  max-width: 85px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: #e4e8eb;
+}
+.outcome-bar i {
+  background: #32a473;
+}
+.axis-pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 7px;
+  margin-bottom: 6px;
+  font: 12px var(--mono);
+}
+.axis-pair span {
+  color: var(--sub);
+}
+.notebook .comparison-key {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  .comparison-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+  }
+  .comparison-tools .segment button {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .comparison-grid .matrix :is(th, td) {
+    min-width: 88px;
+    padding: 9px 6px;
+    font-size: 11px;
+  }
+  .comparison-grid .matrix th:first-child {
+    padding-inline: 8px;
+  }
+  .comparison-grid .matrix tbody th small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .comparison-tools .segment svg {
+    display: none;
+  }
+}

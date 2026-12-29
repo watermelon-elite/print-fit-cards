@@ -1,0 +1,484 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #242e39;
+  border-radius: 14px;
+  color: white;
+  user-select: none;
+}
+.preview.large {
+  position: fixed;
+  inset: 0;
+  border-radius: 0;
+  height: 100dvh;
+  z-index: 30;
+}
+.viewport {
+  position: relative;
+  height: clamp(272px, 43cqw, 410px);
+  overflow: hidden;
+}
+.preview.large .viewport {
+  flex: 1;
+}
+body:has(.preview.large) {
+  overflow: hidden;
+}
+.preview canvas,
+svg.plan,
+.fit-detail {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+  cursor: grab;
+}
+.preview canvas:active {
+  cursor: grabbing;
+}
+.viewport:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 45%, #0b11194a 100%);
+  z-index: 0;
+}
+svg.plan {
+  font-family: var(--mono);
+  text-anchor: middle;
+  fill: white;
+  font-size: 2.5px;
+  cursor: default;
+  padding: 62px 3% 38px;
+  background:
+    linear-gradient(#363e47 1px, transparent 1px), linear-gradient(90deg, #363e47 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.plan g {
+  cursor: pointer;
+}
+.viewbar,
+.dimensions,
+.orbit,
+.axis,
+.keybuttons {
+  position: absolute;
+  z-index: 1;
+}
+.viewbar {
+  inset: 17px 18px auto;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.viewbar > * {
+  pointer-events: auto;
+}
+.switch,
+.tools {
+  gap: 2px;
+  border: 1px solid #ffffff20;
+  background: #161c22c9;
+  border-radius: 9px;
+  padding: 3px;
+}
+.viewbar button,
+.keybuttons button {
+  color: #c8cfd4;
+  background: none;
+  border-radius: 6px;
+  min-height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+  border: 0;
+  font-weight: 570;
+  gap: 6px;
+}
+.viewbar button:hover,
+.viewbar button[aria-pressed='true'] {
+  color: white;
+  background: #44505e;
+}
+.viewbar button svg {
+  width: 15px;
+  height: 15px;
+}
+.tools button {
+  width: 32px;
+  padding: 0;
+  gap: 0;
+  color: #ecf0f2;
+}
+.tools .tiny {
+  width: 10px;
+}
+.keybuttons {
+  inset: 0;
+  pointer-events: none;
+}
+.keybuttons button {
+  font-family: var(--mono);
+  font-size: 13px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  min-height: 25px;
+  width: 26px;
+  background: #1b2128;
+  border: 1px solid #66707b;
+  pointer-events: auto;
+  color: #f3f6f8;
+}
+.keybuttons button:before {
+  content: '';
+  height: 12px;
+  width: 1px;
+  position: absolute;
+  bottom: 100%;
+  background: #9098a2;
+}
+.keybuttons button[aria-pressed='true'],
+.keybuttons button:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #1b2516;
+}
+.keybuttons button[aria-pressed='true']:before {
+  background: var(--lime);
+}
+.axis {
+  bottom: 9px;
+  left: 18px;
+  width: 57px;
+  font: 12px var(--mono);
+  pointer-events: none;
+}
+.dimensions,
+.orbit {
+  color: #c3cad1;
+  font-size: 12px;
+  bottom: 17px;
+  pointer-events: none;
+}
+.dimensions {
+  right: 21px;
+  font: 12px var(--mono);
+  letter-spacing: 0.15px;
+}
+.orbit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #adb6bf;
+}
+.orbit svg {
+  width: 14px;
+  height: 14px;
+}
+.switch button span,
+.insert span {
+  margin-left: -0.25em;
+}
+.switch button {
+  gap: 0.48em;
+}
+.keybuttons.linear {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.linear button {
+  position: relative;
+  min-height: 30px;
+  width: 36px;
+}
+.linear button:before {
+  display: none;
+}
+.fit-detail {
+  cursor: auto;
+  font: 12px var(--mono);
+  fill: #edf3f8;
+  padding: 54px 0 47px;
+}
+.detail-title {
+  letter-spacing: 1.1px;
+}
+.detail-note {
+  font:
+    13px 'DM Sans Variable',
+    sans-serif;
+  fill: #c1cbd2;
+}
+.viewport.detail {
+  background-image: radial-gradient(#ccdfff19 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+svg.plan,
+.fit-detail {
+  touch-action: auto;
+}
+.plan circle {
+  cursor: pointer;
+}
+.inspector,
+.nominals {
+  display: flex;
+  align-items: center;
+}
+.inspector {
+  position: relative;
+  z-index: 2;
+  background: #192027;
+  border-top: 1px solid #ffffff17;
+  justify-content: space-between;
+  padding: 13px 19px;
+  min-height: 67px;
+}
+.nominals {
+  gap: clamp(12px, 3cqw, 35px);
+  font: 14px var(--mono);
+}
+.nominals strong {
+  border: 1px solid #baf45142;
+  border-radius: 8px;
+  background: #baf45115;
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+.nominals div {
+  white-space: nowrap;
+}
+.nominals span {
+  display: block;
+  color: #b4bec8;
+  margin-bottom: 3px;
+  font:
+    500 11px 'DM Sans Variable',
+    sans-serif;
+}
+.nominals small {
+  color: #aab6c2;
+  font-size: 11px;
+}
+.insert {
+  background: #303941;
+  border-color: #4c575e;
+  color: #f2f7fa;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+.insert svg {
+  color: var(--lime);
+  width: 16px;
+}
+.insert:hover {
+  background: #404b54;
+  border-color: #74818d;
+}
+.insert[aria-pressed='true'] {
+  background: #303e27;
+  border-color: #a7c86a;
+  color: var(--lime);
+}
+.nominal-pin {
+  font: 13px var(--mono);
+  color: var(--lime);
+}
+@container (max-width: 670px) {
+  .viewbar {
+    inset: 12px 12px auto;
+  }
+  .viewbar button {
+    padding: 0 9px;
+  }
+  .viewbar .tools button {
+    padding: 0;
+    width: 28px;
+  }
+  .switch button span {
+    display: none;
+  }
+  .axis {
+    left: 10px;
+    bottom: 5px;
+    width: 48px;
+  }
+  .dimensions {
+    right: 14px;
+    bottom: 12px;
+    font-size: 10px;
+  }
+  .orbit {
+    bottom: 12px;
+    font-size: 11px;
+  }
+  .inspector {
+    padding: 10px 14px;
+    min-height: 60px;
+  }
+  .nominals {
+    font-size: 13px;
+  }
+  .nominals strong {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  .nominal-pin {
+    font-size: 11px;
+  }
+  .keybuttons:not(.linear) button {
+    min-height: 22px;
+    width: 22px;
+    font-size: 12px;
+  }
+  .keybuttons button:before {
+    height: 9px;
+  }
+  .insert {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+@container (max-width: 510px) {
+  .viewport {
+    height: clamp(224px, 58cqw, 269px);
+  }
+  .viewport.detail {
+    height: clamp(255px, 75cqw, 296px);
+  }
+  .orbit,
+  .insert span,
+  .nominal-pin {
+    display: none;
+  }
+  .viewbar {
+    inset: 9px 9px auto;
+  }
+  .viewbar button {
+    padding: 0 6px;
+    min-height: 28px;
+    font-size: 11px;
+  }
+  .viewbar .tools button {
+    width: 26px;
+  }
+  .viewbar button svg {
+    width: 14px;
+    height: 14px;
+  }
+  .switch,
+  .tools {
+    padding: 2px;
+    gap: 1px;
+  }
+  .switch button {
+    gap: 4px;
+  }
+  .inspector {
+    padding: 8px 11px;
+    min-height: 55px;
+  }
+  .nominals {
+    font-size: 12px;
+    gap: clamp(8px, 3cqw, 15px);
+  }
+  .nominals span {
+    font-size: 10px;
+  }
+  .nominals small {
+    font-size: 9px;
+  }
+  .nominals strong {
+    font-size: 12px;
+    width: 23px;
+    height: 26px;
+    border-radius: 5px;
+  }
+  .insert {
+    padding: 0 7px;
+    gap: 4px;
+    min-height: 32px;
+  }
+  .insert svg {
+    width: 14px;
+  }
+  .linear button {
+    width: 32px;
+  }
+  .keybuttons.linear {
+    padding-bottom: 10px;
+  }
+  svg.plan {
+    padding: 49px 0 36px;
+    font-size: 2.9px;
+  }
+}
+@container (max-width: 399px) {
+  .switch button svg {
+    display: none;
+  }
+  .switch button {
+    padding: 0 9px;
+  }
+  .insert {
+    font-size: 11px;
+  }
+}
+@container (max-width: 350px) {
+  .switch button {
+    padding: 0 6px;
+  }
+  .nominals {
+    gap: 8px;
+  }
+  .insert svg,
+  .nominals small {
+    display: none;
+  }
+  .nominals span:after {
+    content: ' mm';
+    color: #a2b0bb;
+    font-size: 8px;
+  }
+  .nominals span {
+    font-size: 9px;
+  }
+  .nominals strong {
+    width: 19px;
+  }
+  .viewbar .tools button {
+    width: 24px;
+  }
+}
+@container (max-width: 510px) {
+  .fit-detail .detail-title {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+  .fit-detail .detail-note {
+    font-size: 15px;
+  }
+  .fit-detail text[font-size='15'] {
+    font-size: 18px;
+  }
+  .fit-detail g[font-size='11'] {
+    font-size: 13px;
+  }
+}
